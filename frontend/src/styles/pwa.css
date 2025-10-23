@@ -1,0 +1,321 @@
+/* PWA Styles for SolarEV Check-in System */
+
+/* Install Button */
+.pwa-install-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(45deg, #2196F3, #21CBF3);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.pwa-install-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(33, 150, 243, 0.5);
+}
+
+.pwa-install-button:active {
+  transform: translateY(0);
+}
+
+/* Update Notification */
+.pwa-update-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  max-width: 400px;
+  width: 90%;
+  animation: slideDown 0.3s ease-out;
+}
+
+.pwa-update-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.pwa-update-content h4 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pwa-update-content p {
+  margin: 0 0 16px 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pwa-update-content button {
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.pwa-update-content button:hover {
+  background: #1976D2;
+}
+
+/* PWA App-like Styles */
+@media (display-mode: standalone) {
+  /* Hide browser UI elements when running as PWA */
+  body {
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Add safe area for notched devices */
+  .app-container {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* Hide install button when app is installed */
+  .pwa-install-button {
+    display: none !important;
+  }
+}
+
+/* Splash Screen Styles */
+.pwa-splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  color: white;
+}
+
+.pwa-splash-logo {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.pwa-splash-logo svg {
+  width: 64px;
+  height: 64px;
+  color: #2196F3;
+}
+
+.pwa-splash-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pwa-splash-subtitle {
+  font-size: 16px;
+  opacity: 0.8;
+  margin-bottom: 32px;
+}
+
+.pwa-splash-loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Offline Indicator */
+.pwa-offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #ff9800;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1002;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+
+.pwa-offline-indicator.show {
+  transform: translateY(0);
+}
+
+/* PWA Shortcuts */
+.pwa-shortcuts {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 999;
+}
+
+.pwa-shortcut {
+  width: 56px;
+  height: 56px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: #333;
+}
+
+.pwa-shortcut:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.pwa-shortcut svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .pwa-install-button {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .pwa-update-notification {
+    top: 16px;
+    width: 95%;
+  }
+  
+  .pwa-shortcuts {
+    bottom: 70px;
+    right: 16px;
+  }
+  
+  .pwa-shortcut {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .pwa-shortcut svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .pwa-update-notification {
+    background: #2d2d2d;
+    color: white;
+  }
+  
+  .pwa-update-content h4 {
+    color: white;
+  }
+  
+  .pwa-update-content p {
+    color: #ccc;
+  }
+  
+  .pwa-shortcut {
+    background: #2d2d2d;
+    color: white;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .pwa-install-button {
+    border: 2px solid white;
+  }
+  
+  .pwa-update-notification {
+    border: 2px solid #333;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-button,
+  .pwa-shortcut,
+  .pwa-update-notification {
+    transition: none;
+  }
+  
+  .pwa-splash-loader {
+    animation: none;
+  }
+  
+  @keyframes slideDown {
+    from, to {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+
+
+
+

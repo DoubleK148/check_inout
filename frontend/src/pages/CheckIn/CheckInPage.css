@@ -1,0 +1,488 @@
+/* CheckIn Page Styles */
+
+.checkin-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Remove padding since AppLayout now handles it */
+}
+
+/* Desktop Layout - Form and Map side by side */
+@media (min-width: 1200px) {
+  .checkin-desktop-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  
+  .checkin-form-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .checkin-map-section {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Mobile/Tablet Layout - Single column */
+@media (max-width: 1199px) {
+  .checkin-desktop-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .checkin-form-section,
+  .checkin-map-section {
+    width: 100%;
+  }
+}
+
+/* Tablet Layout - 1 column with better spacing */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .checkin-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .checkin-left-column,
+  .checkin-right-column {
+    width: 100%;
+  }
+}
+
+/* Mobile Layout - 1 column (default) */
+@media (max-width: 767px) {
+  .checkin-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .checkin-left-column,
+  .checkin-right-column {
+    width: 100%;
+  }
+}
+
+.checkin-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.checkin-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 8px;
+}
+
+.checkin-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.checkin-status-card {
+  margin-bottom: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.checkin-status-header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkin-status-icon {
+  font-size: 24px;
+}
+
+.checkin-status-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.checkin-status-content {
+  padding: 24px;
+  background: white;
+}
+
+.checkin-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.checkin-status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.checkin-status-badge {
+  margin-top: 12px;
+}
+
+.checkin-form-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.checkin-form-header {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  color: white;
+}
+
+.checkin-form-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkin-form-content {
+  padding: 24px;
+  background: white;
+}
+
+.checkin-form-section {
+  margin-bottom: 32px;
+}
+
+.checkin-form-section:last-child {
+  margin-bottom: 0;
+}
+
+.checkin-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkin-section-icon {
+  color: #1976d2;
+}
+
+.checkin-project-selector {
+  margin-bottom: 16px;
+}
+
+.checkin-project-card {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.checkin-project-card:hover {
+  border-color: #1976d2;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+  transform: translateY(-2px);
+}
+
+.checkin-project-card.selected {
+  border-color: #1976d2;
+  background: #f3f8ff;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+}
+
+.checkin-project-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.checkin-project-address {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checkin-project-radius {
+  font-size: 12px;
+  color: #999;
+  background: #f5f5f5;
+  padding: 4px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.checkin-location-section {
+  margin-bottom: 24px;
+}
+
+.checkin-location-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.checkin-location-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.checkin-location-status.valid {
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.checkin-location-status.invalid {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.checkin-location-status.loading {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.checkin-camera-section {
+  margin-bottom: 24px;
+}
+
+.checkin-camera-preview {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 2px solid #e0e0e0;
+}
+
+.checkin-camera-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.checkin-camera-button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  transition: all 0.3s ease;
+}
+
+.checkin-camera-button.primary {
+  background: #1976d2;
+  color: white;
+}
+
+.checkin-camera-button.primary:hover {
+  background: #1565c0;
+  transform: translateY(-1px);
+}
+
+.checkin-camera-button.secondary {
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #e0e0e0;
+}
+
+.checkin-camera-button.secondary:hover {
+  background: #e0e0e0;
+}
+
+.checkin-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.checkin-button {
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: none;
+  min-width: 160px;
+  transition: all 0.3s ease;
+}
+
+.checkin-button.primary {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+}
+
+.checkin-button.primary:hover {
+  background: linear-gradient(135deg, #45a049 0%, #388e3c 100%);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+  transform: translateY(-2px);
+}
+
+.checkin-button.secondary {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(255, 152, 0, 0.3);
+}
+
+.checkin-button.secondary:hover {
+  background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.checkin-button:disabled {
+  background: #e0e0e0;
+  color: #999;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.checkin-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.checkin-error {
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.checkin-success {
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .checkin-container {
+    padding: 16px;
+  }
+  
+  .checkin-title {
+    font-size: 2rem;
+  }
+  
+  .checkin-form-content {
+    padding: 16px;
+  }
+  
+  .checkin-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .checkin-button {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .checkin-camera-actions {
+    flex-direction: column;
+  }
+  
+  .checkin-camera-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkin-container {
+    padding: 12px;
+  }
+  
+  .checkin-title {
+    font-size: 1.5rem;
+  }
+  
+  .checkin-form-content {
+    padding: 12px;
+  }
+  
+  .checkin-status-content {
+    padding: 16px;
+  }
+  
+  .checkin-form-header {
+    padding: 16px;
+  }
+  
+  .checkin-status-header {
+    padding: 16px;
+  }
+}
+
+/* Animation Classes */
+.checkin-project-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.checkin-form-section {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Z-index Management */
+.checkin-container {
+  position: relative;
+  z-index: 1;
+}
+
+.checkin-form-card {
+  position: relative;
+  z-index: 2;
+}
+
+.checkin-status-card {
+  position: relative;
+  z-index: 2;
+}

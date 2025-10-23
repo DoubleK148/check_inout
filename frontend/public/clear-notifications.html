@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Notification Permissions - SolarEV</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover { background: #1976D2; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Clear Notification Permissions</h1>
+        <p>Trang này giúp bạn reset quyền thông báo cho SolarEV.</p>
+        
+        <div id="status"></div>
+        
+        <div>
+            <button onclick="checkStatus()">Kiểm tra trạng thái</button>
+            <button onclick="requestPermission()">Yêu cầu quyền</button>
+            <button onclick="clearPermissions()">Reset quyền</button>
+        </div>
+        
+        <div id="instructions" style="margin-top: 30px; display: none;">
+            <h3>Hướng dẫn reset quyền thông báo:</h3>
+            <div class="info">
+                <h4>Chrome/Edge:</h4>
+                <ol>
+                    <li>Nhấn vào biểu tượng 🔒 bên cạnh URL</li>
+                    <li>Chọn "Quyền trang web"</li>
+                    <li>Tìm "Thông báo" và chọn "Cho phép"</li>
+                    <li>Refresh trang</li>
+                </ol>
+            </div>
+            
+            <div class="info">
+                <h4>Firefox:</h4>
+                <ol>
+                    <li>Nhấn vào biểu tượng 🛡️ bên cạnh URL</li>
+                    <li>Chọn "Quyền"</li>
+                    <li>Tìm "Gửi thông báo" và chọn "Cho phép"</li>
+                    <li>Refresh trang</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function checkStatus() {
+            if (!('Notification' in window)) {
+                showStatus('❌ Trình duyệt không hỗ trợ thông báo', 'error');
+                return;
+            }
+
+            const permission = Notification.permission;
+            let message = '';
+            let type = '';
+
+            switch (permission) {
+                case 'granted':
+                    message = '✅ Đã cho phép thông báo';
+                    type = 'success';
+                    break;
+                case 'denied':
+                    message = '❌ Đã từ chối thông báo - Cần reset quyền';
+                    type = 'error';
+                    document.getElementById('instructions').style.display = 'block';
+                    break;
+                case 'default':
+                    message = '⚠️ Chưa xác định quyền thông báo';
+                    type = 'warning';
+                    break;
+            }
+
+            showStatus(message, type);
+        }
+
+        async function requestPermission() {
+            if (!('Notification' in window)) {
+                showStatus('❌ Trình duyệt không hỗ trợ thông báo', 'error');
+                return;
+            }
+
+            try {
+                const permission = await Notification.requestPermission();
+                checkStatus();
+            } catch (error) {
+                showStatus('❌ Lỗi khi yêu cầu quyền: ' + error.message, 'error');
+            }
+        }
+
+        function clearPermissions() {
+            showStatus('ℹ️ Để reset quyền thông báo, hãy làm theo hướng dẫn bên dưới', 'info');
+            document.getElementById('instructions').style.display = 'block';
+        }
+
+        // Check status on load
+        window.onload = checkStatus;
+    </script>
+</body>
+</html>
+
+
+
+
+

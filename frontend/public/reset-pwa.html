@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset PWA - SolarEV</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover { background: #1976D2; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .danger { background: #dc3545; }
+        .danger:hover { background: #c82333; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Reset PWA - SolarEV</h1>
+        <p>Trang này giúp bạn reset toàn bộ PWA cache và Service Worker.</p>
+        
+        <div id="status"></div>
+        <div id="log" class="log" style="display: none;"></div>
+        
+        <div>
+            <button onclick="checkStatus()">Kiểm tra trạng thái</button>
+            <button onclick="clearCache()">Xóa Cache</button>
+            <button onclick="unregisterSW()">Unregister Service Worker</button>
+            <button onclick="resetAll()" class="danger">Reset Tất Cả</button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <h3>Hướng dẫn:</h3>
+            <div class="info">
+                <ol>
+                    <li><strong>Kiểm tra trạng thái:</strong> Xem Service Worker và cache hiện tại</li>
+                    <li><strong>Xóa Cache:</strong> Xóa tất cả cached files</li>
+                    <li><strong>Unregister Service Worker:</strong> Gỡ bỏ Service Worker</li>
+                    <li><strong>Reset Tất Cả:</strong> Thực hiện tất cả các bước trên</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function addLog(message) {
+            const logDiv = document.getElementById('log');
+            logDiv.style.display = 'block';
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function checkStatus() {
+            addLog('Kiểm tra trạng thái PWA...');
+            
+            // Check Service Worker
+            if ('serviceWorker' in navigator) {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                addLog(`Service Workers: ${registrations.length}`);
+                
+                for (const registration of registrations) {
+                    addLog(`- Scope: ${registration.scope}`);
+                    addLog(`- Active: ${registration.active ? 'Yes' : 'No'}`);
+                    addLog(`- Installing: ${registration.installing ? 'Yes' : 'No'}`);
+                    addLog(`- Waiting: ${registration.waiting ? 'Yes' : 'No'}`);
+                }
+            } else {
+                addLog('Service Worker không được hỗ trợ');
+            }
+
+            // Check Cache
+            if ('caches' in window) {
+                const cacheNames = await caches.keys();
+                addLog(`Caches: ${cacheNames.length}`);
+                
+                for (const cacheName of cacheNames) {
+                    const cache = await caches.open(cacheName);
+                    const keys = await cache.keys();
+                    addLog(`- ${cacheName}: ${keys.length} files`);
+                }
+            } else {
+                addLog('Cache API không được hỗ trợ');
+            }
+
+            // Check Notifications
+            if ('Notification' in window) {
+                addLog(`Notification permission: ${Notification.permission}`);
+            } else {
+                addLog('Notifications không được hỗ trợ');
+            }
+
+            showStatus('✅ Đã kiểm tra trạng thái - Xem log bên dưới', 'success');
+        }
+
+        async function clearCache() {
+            addLog('Đang xóa cache...');
+            
+            if ('caches' in window) {
+                const cacheNames = await caches.keys();
+                addLog(`Tìm thấy ${cacheNames.length} caches`);
+                
+                for (const cacheName of cacheNames) {
+                    addLog(`Xóa cache: ${cacheName}`);
+                    await caches.delete(cacheName);
+                }
+                
+                addLog('✅ Đã xóa tất cả cache');
+                showStatus('✅ Đã xóa tất cả cache', 'success');
+            } else {
+                addLog('❌ Cache API không được hỗ trợ');
+                showStatus('❌ Cache API không được hỗ trợ', 'error');
+            }
+        }
+
+        async function unregisterSW() {
+            addLog('Đang unregister Service Workers...');
+            
+            if ('serviceWorker' in navigator) {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                addLog(`Tìm thấy ${registrations.length} Service Workers`);
+                
+                for (const registration of registrations) {
+                    addLog(`Unregister: ${registration.scope}`);
+                    await registration.unregister();
+                }
+                
+                addLog('✅ Đã unregister tất cả Service Workers');
+                showStatus('✅ Đã unregister tất cả Service Workers', 'success');
+            } else {
+                addLog('❌ Service Worker không được hỗ trợ');
+                showStatus('❌ Service Worker không được hỗ trợ', 'error');
+            }
+        }
+
+        async function resetAll() {
+            addLog('🔄 Bắt đầu reset toàn bộ PWA...');
+            
+            try {
+                await clearCache();
+                await unregisterSW();
+                
+                addLog('✅ Reset hoàn tất!');
+                showStatus('✅ Reset hoàn tất! Hãy refresh trang chính', 'success');
+                
+                // Auto redirect after 3 seconds
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 3000);
+                
+            } catch (error) {
+                addLog(`❌ Lỗi: ${error.message}`);
+                showStatus('❌ Có lỗi xảy ra', 'error');
+            }
+        }
+
+        // Check status on load
+        window.onload = checkStatus;
+    </script>
+</body>
+</html>
+
+
+
+
+
