@@ -7,9 +7,11 @@ export default defineConfig({
   server: {
     hmr: {
       port: 24678,
+      host: 'localhost',
     },
     watch: {
       usePolling: true,
     },
+    host: true,
   },
 })

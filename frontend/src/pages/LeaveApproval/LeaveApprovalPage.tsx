@@ -33,7 +33,6 @@ import {
   Cancel as RejectIcon,
   Visibility as ViewIcon,
   Refresh as RefreshIcon,
-  FilterList as FilterIcon,
 } from '@mui/icons-material';
 import { leaveRequestAPI } from '../../services/api';
 import './LeaveApprovalPage.css';
@@ -112,8 +111,8 @@ const LeaveApprovalPage: React.FC = () => {
       setLoading(true);
       const response = await leaveRequestAPI.getAllLeaveRequests();
       setLeaveRequests(response.data.data);
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Lỗi khi tải danh sách đơn xin phép');
+    } catch (err: unknown) {
+      setError((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Lỗi khi tải danh sách đơn xin phép');
     } finally {
       setLoading(false);
     }
@@ -130,8 +129,8 @@ const LeaveApprovalPage: React.FC = () => {
       setSuccess('Đơn xin phép đã được duyệt thành công!');
       
       loadLeaveRequests();
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Lỗi khi duyệt đơn xin phép');
+    } catch (err: unknown) {
+      setError((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Lỗi khi duyệt đơn xin phép');
     } finally {
       setProcessing(null);
     }
@@ -157,8 +156,8 @@ const LeaveApprovalPage: React.FC = () => {
       setSelectedRequest(null);
       
       loadLeaveRequests();
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Lỗi khi từ chối đơn xin phép');
+    } catch (err: unknown) {
+      setError((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Lỗi khi từ chối đơn xin phép');
     } finally {
       setProcessing(null);
     }
@@ -225,7 +224,7 @@ const LeaveApprovalPage: React.FC = () => {
 
       {/* Stats Cards */}
       <Grid container spacing={3} sx={{ mb: 3 }}>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Card>
             <CardContent>
               <Typography color="text.secondary" gutterBottom>
@@ -237,7 +236,7 @@ const LeaveApprovalPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Card>
             <CardContent>
               <Typography color="text.secondary" gutterBottom>
@@ -249,7 +248,7 @@ const LeaveApprovalPage: React.FC = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid size={{ xs: 12, sm: 4 }}>
           <Card>
             <CardContent>
               <Typography color="text.secondary" gutterBottom>
@@ -266,7 +265,7 @@ const LeaveApprovalPage: React.FC = () => {
       {/* Filters */}
       <Paper sx={{ p: 2, mb: 3 }}>
         <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Trạng thái</InputLabel>
               <Select
@@ -282,7 +281,7 @@ const LeaveApprovalPage: React.FC = () => {
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={12} sm={4}>
+          <Grid size={{ xs: 12, sm: 4 }}>
             <FormControl fullWidth size="small">
               <InputLabel>Loại nghỉ</InputLabel>
               <Select
@@ -421,7 +420,7 @@ const LeaveApprovalPage: React.FC = () => {
         <DialogContent>
           {selectedRequest && (
             <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Nhân viên
                 </Typography>
@@ -433,7 +432,7 @@ const LeaveApprovalPage: React.FC = () => {
                 </Typography>
               </Grid>
               
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Loại nghỉ
                 </Typography>
@@ -442,7 +441,7 @@ const LeaveApprovalPage: React.FC = () => {
                 </Typography>
               </Grid>
               
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Thời gian
                 </Typography>
@@ -456,7 +455,7 @@ const LeaveApprovalPage: React.FC = () => {
                 )}
               </Grid>
               
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Số ngày
                 </Typography>
@@ -465,7 +464,7 @@ const LeaveApprovalPage: React.FC = () => {
                 </Typography>
               </Grid>
               
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Lý do
                 </Typography>
@@ -474,7 +473,7 @@ const LeaveApprovalPage: React.FC = () => {
                 </Typography>
               </Grid>
               
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Trạng thái
                 </Typography>
@@ -485,7 +484,7 @@ const LeaveApprovalPage: React.FC = () => {
                 />
               </Grid>
               
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="subtitle2" color="text.secondary">
                   Ngày tạo
                 </Typography>
@@ -495,7 +494,7 @@ const LeaveApprovalPage: React.FC = () => {
               </Grid>
               
               {selectedRequest.approvedAt && (
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="subtitle2" color="text.secondary">
                     Ngày duyệt
                   </Typography>
@@ -506,7 +505,7 @@ const LeaveApprovalPage: React.FC = () => {
               )}
               
               {selectedRequest.approvedBy && (
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Typography variant="subtitle2" color="text.secondary">
                     Người duyệt
                   </Typography>
@@ -517,7 +516,7 @@ const LeaveApprovalPage: React.FC = () => {
               )}
               
               {selectedRequest.rejectionReason && (
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Typography variant="subtitle2" color="text.secondary">
                     Lý do từ chối
                   </Typography>
@@ -566,6 +565,7 @@ const LeaveApprovalPage: React.FC = () => {
 };
 
 export default LeaveApprovalPage;
+
 
 
 

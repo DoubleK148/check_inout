@@ -108,21 +108,21 @@ export const generateRandomString = (length: number = 8): string => {
 /**
  * Debounce function
  */
-export const debounce = <T extends (...args: any[]) => any>(
+export const debounce = <T extends (...args: unknown[]) => unknown>(
   func: T,
   wait: number
 ): ((...args: Parameters<T>) => void) => {
-  let timeout: NodeJS.Timeout;
+  let timeout: number;
   return (...args: Parameters<T>) => {
     clearTimeout(timeout);
-    timeout = setTimeout(() => func(...args), wait);
+    timeout = window.setTimeout(() => func(...args), wait);
   };
 };
 
 /**
  * Throttle function
  */
-export const throttle = <T extends (...args: any[]) => any>(
+export const throttle = <T extends (...args: unknown[]) => unknown>(
   func: T,
   limit: number
 ): ((...args: Parameters<T>) => void) => {
@@ -248,12 +248,12 @@ export const hasPermission = (userRole: string, requiredRoles: string[]): boolea
 /**
  * Get error message from API response
  */
-export const getErrorMessage = (error: any): string => {
-  if (error?.response?.data?.message) {
-    return error.response.data.message;
+export const getErrorMessage = (error: unknown): string => {
+  if ((error as { response?: { data?: { message?: string } } })?.response?.data?.message) {
+    return (error as { response: { data: { message: string } } }).response.data.message;
   }
-  if (error?.message) {
-    return error.message;
+  if ((error as { message?: string })?.message) {
+    return (error as { message: string }).message;
   }
   return 'Đã xảy ra lỗi không xác định';
 };

@@ -18,7 +18,7 @@ import {
   Business,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import './LoginPage.css';
 
 const LoginPage: React.FC = () => {

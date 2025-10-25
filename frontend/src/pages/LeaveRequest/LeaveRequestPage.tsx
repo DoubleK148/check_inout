@@ -10,8 +10,6 @@ import {
   MenuItem,
   TextField,
   Grid,
-  Card,
-  CardContent,
   Chip,
   Alert,
   CircularProgress,
@@ -30,12 +28,7 @@ import {
 } from '@mui/material';
 import {
   Add as AddIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon,
-  CheckCircle as CheckCircleIcon,
   Cancel as CancelIcon,
-  Schedule as ScheduleIcon,
-  Person as PersonIcon,
 } from '@mui/icons-material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -352,7 +345,7 @@ const LeaveRequestPage: React.FC = () => {
           </DialogTitle>
           <DialogContent>
             <Grid container spacing={3} sx={{ mt: 1 }}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <FormControl fullWidth>
                   <InputLabel>Loại nghỉ phép</InputLabel>
                   <Select
@@ -369,7 +362,7 @@ const LeaveRequestPage: React.FC = () => {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <FormControl fullWidth>
                   <InputLabel>Nghỉ nửa ngày</InputLabel>
                   <Select
@@ -388,7 +381,7 @@ const LeaveRequestPage: React.FC = () => {
               </Grid>
 
               {formData.isHalfDay && (
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <FormControl fullWidth>
                     <InputLabel>Loại nghỉ nửa ngày</InputLabel>
                     <Select
@@ -403,7 +396,7 @@ const LeaveRequestPage: React.FC = () => {
                 </Grid>
               )}
 
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <DatePicker
                   label="Ngày bắt đầu"
                   value={formData.startDate}
@@ -412,7 +405,7 @@ const LeaveRequestPage: React.FC = () => {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <DatePicker
                   label="Ngày kết thúc"
                   value={formData.endDate}
@@ -421,7 +414,7 @@ const LeaveRequestPage: React.FC = () => {
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <TextField
                   fullWidth
                   multiline
@@ -433,7 +426,7 @@ const LeaveRequestPage: React.FC = () => {
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <TextField
                   fullWidth
                   multiline
@@ -463,6 +456,7 @@ const LeaveRequestPage: React.FC = () => {
 };
 
 export default LeaveRequestPage;
+
 
 
 

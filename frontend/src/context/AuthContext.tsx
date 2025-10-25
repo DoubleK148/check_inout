@@ -1,31 +1,13 @@
-import React, { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react';
+import React, { useReducer, useEffect, type ReactNode } from 'react';
 import { authAPI } from '../services/api';
-
-// Types
-interface User {
-  id: string;
-  email: string;
-  fullName: string;
-  position: string;
-  department: string;
-  role: 'employee' | 'manager' | 'admin';
-  employeeId: string;
-  phoneNumber?: string;
-  lastLogin?: string;
-}
+import type { User } from '../types/User';
+import { AuthContext, type AuthContextType } from './AuthContextDefinition';
 
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
-}
-
-interface AuthContextType extends AuthState {
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
-  updateUser: (userData: Partial<User>) => void;
-  clearError: () => void;
 }
 
 // Initial state
@@ -93,8 +75,6 @@ const authReducer = (state: AuthState, action: AuthAction): AuthState => {
   }
 };
 
-// Create context
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Auth provider component
 interface AuthProviderProps {
@@ -113,7 +93,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           dispatch({ type: 'AUTH_START' });
           const response = await authAPI.getProfile();
           dispatch({ type: 'AUTH_SUCCESS', payload: response.data.user });
-        } catch (error: any) {
+        } catch {
           // Token is invalid, clear it
           localStorage.removeItem('accessToken');
           localStorage.removeItem('refreshToken');
@@ -142,8 +122,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       localStorage.setItem('user', JSON.stringify(user));
 
       dispatch({ type: 'AUTH_SUCCESS', payload: user });
-    } catch (error: any) {
-      const errorMessage = error.response?.data?.message || 'Login failed';
+    } catch (err: unknown) {
+      const errorMessage = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Login failed';
       dispatch({ type: 'AUTH_FAILURE', payload: errorMessage });
       throw new Error(errorMessage);
     }
@@ -202,27 +182,4 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 };
 
 // Custom hook to use auth context
-export const useAuth = (): AuthContextType => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
-};
 
-// Helper functions
-export const hasRole = (user: User | null, roles: string[]): boolean => {
-  return user ? roles.includes(user.role) : false;
-};
-
-export const isAdmin = (user: User | null): boolean => {
-  return hasRole(user, ['admin']);
-};
-
-export const isManagerOrAdmin = (user: User | null): boolean => {
-  return hasRole(user, ['manager', 'admin']);
-};
-
-export const isEmployeeOrAbove = (user: User | null): boolean => {
-  return hasRole(user, ['employee', 'manager', 'admin']);
-};

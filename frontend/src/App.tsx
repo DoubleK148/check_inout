@@ -3,10 +3,12 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
 import { AuthProvider } from './context/AuthContext';
+import { NotificationProvider } from './context/NotificationContext';
 import PrivateRoute from './components/PrivateRoute/PrivateRoute';
 import AppLayout from './components/Layout/AppLayout';
 import './styles/globals.css';
 import './styles/pwa.css';
+import './styles/mobile.css';
 
 // Pages
 import LoginWrapper from './components/LoginWrapper/LoginWrapper';
@@ -18,6 +20,7 @@ import ManagerDashboardPage from './pages/ManagerDashboard/ManagerDashboardPage'
 import LeaveRequestPage from './pages/LeaveRequest/LeaveRequestPage';
 import LeaveApprovalPage from './pages/LeaveApproval/LeaveApprovalPage';
 import ReportsPage from './pages/Reports/ReportsPage';
+import AttendanceHistoryPage from './pages/AttendanceHistory/AttendanceHistoryPage';
 import RoleBasedRedirect from './components/RoleBasedRedirect/RoleBasedRedirect';
 import PWAService from './services/pwaService';
 
@@ -77,7 +80,8 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <AuthProvider>
-        <Router>
+        <NotificationProvider>
+          <Router>
           {/* PWA Offline Indicator */}
           <div id="pwa-offline-indicator" className="pwa-offline-indicator">
             📡 Không có kết nối mạng - Một số tính năng có thể hoạt động offline
@@ -97,7 +101,7 @@ function App() {
                       {/* Placeholder routes - will be implemented in next steps */}
                       <Route path="/" element={<RoleBasedRedirect />} />
                       <Route path="/checkin" element={<CheckInPage />} />
-                      <Route path="/my-records" element={<div>My Records Page (Coming Soon)</div>} />
+                      <Route path="/my-records" element={<AttendanceHistoryPage />} />
                       <Route path="/leave-requests" element={<LeaveRequestPage />} />
                       <Route path="/leave-approval" element={<LeaveApprovalPage />} />
                       <Route path="/dashboard" element={<DashboardPage />} />
@@ -114,7 +118,8 @@ function App() {
               }
             />
           </Routes>
-        </Router>
+          </Router>
+        </NotificationProvider>
       </AuthProvider>
     </ThemeProvider>
   );

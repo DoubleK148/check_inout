@@ -15,7 +15,6 @@ import {
   Chip,
   Avatar,
   IconButton,
-  Tooltip,
   Alert,
   CircularProgress
 } from '@mui/material';
@@ -25,7 +24,6 @@ import {
   CheckCircle as CheckCircleIcon,
   Schedule as ScheduleIcon,
   TrendingUp as TrendingUpIcon,
-  Visibility as VisibilityIcon,
   Refresh as RefreshIcon
 } from '@mui/icons-material';
 import { managerAPI } from '../../services/api';
@@ -152,7 +150,7 @@ const ManagerDashboardPage: React.FC = () => {
 
       {/* Stats Cards */}
       <Grid container spacing={3} className="manager-stats-grid">
-        <Grid item xs={12} sm={6} md={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
           <Card className="manager-stat-card">
             <CardContent>
               <Box display="flex" alignItems="center">
@@ -172,7 +170,7 @@ const ManagerDashboardPage: React.FC = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
           <Card className="manager-stat-card">
             <CardContent>
               <Box display="flex" alignItems="center">
@@ -192,7 +190,7 @@ const ManagerDashboardPage: React.FC = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
           <Card className="manager-stat-card">
             <CardContent>
               <Box display="flex" alignItems="center">
@@ -212,7 +210,7 @@ const ManagerDashboardPage: React.FC = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
           <Card className="manager-stat-card">
             <CardContent>
               <Box display="flex" alignItems="center">
@@ -232,7 +230,7 @@ const ManagerDashboardPage: React.FC = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.4}>
+        <Grid size={{ xs: 12, sm: 6, md: 2.4 }}>
           <Card className="manager-stat-card">
             <CardContent>
               <Box display="flex" alignItems="center">
@@ -256,7 +254,7 @@ const ManagerDashboardPage: React.FC = () => {
       {/* Content Grid */}
       <Grid container spacing={3} className="manager-content-grid">
         {/* Department Stats */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper className="manager-section-paper">
             <Typography variant="h6" gutterBottom>
               Thống kê theo phòng ban
@@ -282,7 +280,7 @@ const ManagerDashboardPage: React.FC = () => {
         </Grid>
 
         {/* Recent Activities */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper className="manager-section-paper">
             <Typography variant="h6" gutterBottom>
               Hoạt động gần đây

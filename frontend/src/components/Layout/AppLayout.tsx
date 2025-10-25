@@ -27,13 +27,13 @@ import {
   People,
   Settings,
   LocationOn,
-  Notifications,
   Schedule,
   BarChart,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import NotificationPermission from '../NotificationPermission/NotificationPermission';
+import NotificationBell from '../NotificationBell/NotificationBell';
 import './AppLayout.css';
 
 const drawerWidth = 240;
@@ -186,15 +186,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             <Typography variant="body2" sx={{ mr: 2 }}>
               {user?.fullName} ({user?.role})
             </Typography>
-            <IconButton
-              size="large"
-              aria-label="notifications"
-              onClick={() => setNotificationDialogOpen(true)}
-              color="inherit"
-              sx={{ mr: 1 }}
-            >
-              <Notifications />
-            </IconButton>
+            <NotificationBell />
             <IconButton
               size="large"
               edge="end"

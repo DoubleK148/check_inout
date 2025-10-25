@@ -1,0 +1,567 @@
+/* Mobile-First Responsive Design */
+
+/* Base mobile styles */
+@media (max-width: 768px) {
+  /* Global mobile adjustments */
+  body {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* App Layout Mobile */
+  .app-layout {
+    padding: 0;
+  }
+
+  .app-layout .MuiDrawer-paper {
+    width: 280px;
+  }
+
+  .app-layout .MuiAppBar-root {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .app-layout .MuiToolbar-root {
+    padding: 8px 16px;
+    min-height: 56px;
+  }
+
+  .app-layout .MuiTypography-h6 {
+    font-size: 1.1rem;
+  }
+
+  /* Main content mobile */
+  .main-content {
+    padding: 16px;
+    margin-top: 56px;
+  }
+
+  /* Cards mobile */
+  .MuiCard-root {
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .MuiCardContent-root {
+    padding: 16px !important;
+  }
+
+  /* Typography mobile */
+  .MuiTypography-h4 {
+    font-size: 1.5rem;
+  }
+
+  .MuiTypography-h5 {
+    font-size: 1.25rem;
+  }
+
+  .MuiTypography-h6 {
+    font-size: 1.1rem;
+  }
+
+  /* Buttons mobile */
+  .MuiButton-root {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .MuiIconButton-root {
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Forms mobile */
+  .MuiTextField-root {
+    margin-bottom: 16px;
+  }
+
+  .MuiFormControl-root {
+    margin-bottom: 16px;
+  }
+
+  .MuiInputBase-root {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  /* Tables mobile */
+  .MuiTableContainer-root {
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+
+  .MuiTable-root {
+    min-width: 600px;
+  }
+
+  .MuiTableCell-root {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+
+  .MuiTableHead-root .MuiTableCell-root {
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  /* Grid mobile */
+  .MuiGrid-container {
+    margin: 0;
+  }
+
+  .MuiGrid-item {
+    padding: 8px;
+  }
+
+  /* Dialogs mobile */
+  .MuiDialog-paper {
+    margin: 16px;
+    max-height: calc(100vh - 32px);
+    border-radius: 12px;
+  }
+
+  .MuiDialogTitle-root {
+    padding: 16px 16px 8px;
+    font-size: 1.1rem;
+  }
+
+  .MuiDialogContent-root {
+    padding: 8px 16px;
+  }
+
+  .MuiDialogActions-root {
+    padding: 8px 16px 16px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .MuiDialogActions-root .MuiButton-root {
+    width: 100%;
+  }
+
+  /* Tabs mobile */
+  .MuiTabs-root {
+    min-height: 48px;
+  }
+
+  .MuiTab-root {
+    min-height: 48px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Chips mobile */
+  .MuiChip-root {
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  /* Avatar mobile */
+  .MuiAvatar-root {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Badge mobile */
+  .MuiBadge-badge {
+    font-size: 0.7rem;
+    min-width: 18px;
+    height: 18px;
+  }
+
+  /* Menu mobile */
+  .MuiMenu-paper {
+    max-height: calc(100vh - 100px);
+    border-radius: 12px;
+  }
+
+  .MuiMenuItem-root {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+
+  /* Select mobile */
+  .MuiSelect-select {
+    padding: 12px 14px;
+  }
+
+  /* Checkbox/Radio mobile */
+  .MuiFormControlLabel-root {
+    margin-bottom: 8px;
+  }
+
+  .MuiCheckbox-root,
+  .MuiRadio-root {
+    padding: 8px;
+  }
+
+  /* Switch mobile */
+  .MuiSwitch-root {
+    padding: 8px;
+  }
+
+  /* Alert mobile */
+  .MuiAlert-root {
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+
+  .MuiAlert-message {
+    font-size: 0.9rem;
+  }
+
+  /* Progress mobile */
+  .MuiCircularProgress-root {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .MuiLinearProgress-root {
+    height: 4px;
+  }
+
+  /* Tooltip mobile */
+  .MuiTooltip-tooltip {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+
+  /* Paper mobile */
+  .MuiPaper-root {
+    border-radius: 8px;
+  }
+
+  /* Divider mobile */
+  .MuiDivider-root {
+    margin: 16px 0;
+  }
+
+  /* List mobile */
+  .MuiList-root {
+    padding: 8px 0;
+  }
+
+  .MuiListItem-root {
+    padding: 8px 16px;
+    min-height: 48px;
+  }
+
+  .MuiListItemIcon-root {
+    min-width: 40px;
+  }
+
+  .MuiListItemText-root {
+    margin: 0;
+  }
+
+  .MuiListItemText-primary {
+    font-size: 0.9rem;
+  }
+
+  .MuiListItemText-secondary {
+    font-size: 0.8rem;
+  }
+
+  /* Stepper mobile */
+  .MuiStepper-root {
+    padding: 16px 0;
+  }
+
+  .MuiStepLabel-root {
+    padding: 0 8px;
+  }
+
+  .MuiStepLabel-label {
+    font-size: 0.8rem;
+  }
+
+  /* Accordion mobile */
+  .MuiAccordion-root {
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+
+  .MuiAccordionSummary-root {
+    min-height: 48px;
+    padding: 0 16px;
+  }
+
+  .MuiAccordionDetails-root {
+    padding: 16px;
+  }
+
+  /* Breadcrumbs mobile */
+  .MuiBreadcrumbs-root {
+    padding: 8px 0;
+  }
+
+  .MuiBreadcrumbs-li {
+    font-size: 0.8rem;
+  }
+
+  /* Pagination mobile */
+  .MuiPagination-root {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+  }
+
+  .MuiPaginationItem-root {
+    min-width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+
+  /* SpeedDial mobile */
+  .MuiSpeedDial-root {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .MuiSpeedDialAction-root {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  /* Snackbar mobile */
+  .MuiSnackbar-root {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .MuiSnackbarContent-root {
+    border-radius: 8px;
+  }
+
+  /* Backdrop mobile */
+  .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Skeleton mobile */
+  .MuiSkeleton-root {
+    border-radius: 4px;
+  }
+
+  /* Rating mobile */
+  .MuiRating-root {
+    font-size: 1.5rem;
+  }
+
+  /* Slider mobile */
+  .MuiSlider-root {
+    padding: 8px 0;
+  }
+
+  .MuiSlider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ToggleButton mobile */
+  .MuiToggleButton-root {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  /* TreeView mobile */
+  .MuiTreeItem-root {
+    min-height: 40px;
+  }
+
+  .MuiTreeItem-content {
+    padding: 4px 8px;
+  }
+
+  /* Timeline mobile */
+  .MuiTimeline-root {
+    padding: 16px 0;
+  }
+
+  .MuiTimelineItem-root {
+    min-height: 48px;
+  }
+
+  /* TransferList mobile */
+  .MuiList-root {
+    max-height: 300px;
+  }
+
+  /* Custom mobile utilities */
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  .mobile-full-width {
+    width: 100% !important;
+  }
+
+  .mobile-text-center {
+    text-align: center !important;
+  }
+
+  .mobile-no-padding {
+    padding: 0 !important;
+  }
+
+  .mobile-small-padding {
+    padding: 8px !important;
+  }
+
+  .mobile-large-padding {
+    padding: 24px !important;
+  }
+
+  .mobile-no-margin {
+    margin: 0 !important;
+  }
+
+  .mobile-small-margin {
+    margin: 8px !important;
+  }
+
+  .mobile-large-margin {
+    margin: 24px !important;
+  }
+
+  /* Touch-friendly spacing */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Mobile-specific animations */
+  .mobile-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .mobile-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 12px;
+  }
+
+  .MuiCardContent-root {
+    padding: 12px !important;
+  }
+
+  .MuiTypography-h4 {
+    font-size: 1.25rem;
+  }
+
+  .MuiTypography-h5 {
+    font-size: 1.1rem;
+  }
+
+  .MuiTypography-h6 {
+    font-size: 1rem;
+  }
+
+  .MuiButton-root {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .MuiIconButton-root {
+    padding: 6px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .MuiTableCell-root {
+    padding: 6px 2px;
+    font-size: 0.75rem;
+  }
+
+  .MuiDialog-paper {
+    margin: 8px;
+    max-height: calc(100vh - 16px);
+  }
+
+  .MuiTab-root {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .MuiDialog-paper {
+    max-height: calc(100vh - 16px);
+  }
+
+  .MuiAppBar-root {
+    min-height: 48px;
+  }
+
+  .MuiToolbar-root {
+    min-height: 48px;
+  }
+
+  .main-content {
+    margin-top: 48px;
+  }
+}
+
+/* High DPI mobile devices */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .MuiIconButton-root {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .MuiButton-root {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* iOS specific */
+@supports (-webkit-touch-callout: none) {
+  .MuiInputBase-input {
+    font-size: 16px; /* Prevent zoom */
+  }
+
+  .MuiSelect-select {
+    font-size: 16px; /* Prevent zoom */
+  }
+
+  .MuiTextField-root input {
+    font-size: 16px; /* Prevent zoom */
+  }
+}
+
+/* Android specific */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .MuiInputBase-input {
+    font-size: 16px; /* Prevent zoom */
+  }
+}

@@ -154,9 +154,9 @@ const UserManagementPage: React.FC = () => {
       console.log('Form data before submit:', formData);
       
       if (editingUser) {
-        await usersAPI.updateUser(editingUser._id, formData);
+        await usersAPI.updateUser(editingUser._id, formData as unknown as Record<string, unknown>);
       } else {
-        await usersAPI.createUser(formData);
+        await usersAPI.createUser(formData as unknown as Record<string, unknown>);
       }
       
       await fetchUsers();
@@ -322,7 +322,7 @@ const UserManagementPage: React.FC = () => {
                       <Chip
                         icon={getRoleIcon(user.role)}
                         label={getRoleText(user.role)}
-                        color={getRoleColor(user.role) as any}
+                        color={getRoleColor(user.role) as "default" | "primary" | "secondary" | "error" | "info" | "success" | "warning"}
                         size="small"
                       />
                     </TableCell>

@@ -33,7 +33,7 @@ import {
   Business as BusinessIcon,
 } from '@mui/icons-material';
 import { projectsAPI } from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import './ProjectManagementPage.css';
 
 interface Project {

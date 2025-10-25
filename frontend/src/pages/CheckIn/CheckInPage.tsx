@@ -23,7 +23,7 @@ import {
   CameraAlt,
   Schedule,
 } from '@mui/icons-material';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import { attendanceAPI, projectsAPI } from '../../services/api';
 import CameraCapture from '../../components/CameraCapture/CameraCapture';
 import MapDisplay from '../../components/MapDisplay/MapDisplay';

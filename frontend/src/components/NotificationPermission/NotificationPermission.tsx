@@ -104,7 +104,7 @@ const NotificationPermission: React.FC<NotificationPermissionProps> = ({ open, o
           </Typography>
         </Box>
 
-        <Alert severity={getPermissionColor() as any} sx={{ mb: 2 }}>
+        <Alert severity={getPermissionColor() as 'success' | 'error' | 'warning' | 'info'} sx={{ mb: 2 }}>
           <Typography variant="body2">
             <strong>Trạng thái:</strong> {getPermissionText()}
           </Typography>
@@ -151,6 +151,7 @@ const NotificationPermission: React.FC<NotificationPermissionProps> = ({ open, o
 };
 
 export default NotificationPermission;
+
 
 
 
